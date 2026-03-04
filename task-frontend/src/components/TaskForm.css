@@ -1,0 +1,142 @@
+.modal-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 4px;
+    color: #666;
+    border-radius: 8px 4px;
+}
+
+.close-btn:hover {
+    background-color: rgba(240, 240, 240, 0.7);
+}
+
+.form-group{
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input, .form-group select{
+    background-color: rgba(120, 120, 120, 0.67);
+    color: white;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus{
+    outline: none;
+    border-color: rgba(135, 123, 123, 0.85);
+}
+
+.priority-select option{
+    background-color: white;
+    color: #333;
+}
+
+.priority-select option:hover{
+    background-color: #d0d0d0;
+}
+
+.priority-select option:checked{
+    background: linear-gradient(0deg, #f0f0f0 0%, #f0f0f0 100%);
+}
+
+select option:hover,
+select option:checked{
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+select option:checked{
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio: 0){
+    select:focus option:checked{
+        background-color: #f0f0f0;
+        color: #333;
+    }
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.cancel-btn {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    background-color: #4c4c4c;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.submit-btn {
+    padding: 10px 20px;
+    background-color: #2f7ad3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.submit-btn:hover {
+    background: #357abd;
+}

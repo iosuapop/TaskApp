@@ -1,0 +1,229 @@
+.dashboard{
+    min-height: 100vh;
+    background-color: #f5f5f5;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: #4a90e2;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s ease;
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from{
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+    transform: translateX(0%);
+              opacity: 1;
+    }
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    gap: 24px;
+    height: calc(100vh - 48px);
+    overflow: hidden;
+}
+
+.slidebar {
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    overflow-y: auto;
+    max-height: calc(100vh - 48px);
+}
+
+.app-title{
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card{
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.stat-icon.today {
+    background-color: rgba(8, 90, 163, 0.5);
+    color: #085aa3;
+}
+
+.stat-icon.scheduled {
+    background-color: rgba(211, 6, 6, 0.5);
+    color: #d30606;
+}
+
+.stat-icon.all {
+    background-color: rgba(55, 52, 52, 0.5);
+    color: #373434;
+}
+
+.stat-icon.complete {
+    background-color: rgba(71, 197, 71, 0.5);
+    color: #0e970e;
+}
+
+.stat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label{
+    font-size: 14px;
+    color: #666;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.create-task-btn{
+    width: 100%;
+    padding: 14px;
+    background-color: #4a90e2;
+    color: white;
+    border:none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.create-task-btn:hover{
+    background-color: #357abd;
+}
+
+.main-content{
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: fit-content;
+    max-height: calc(100vh - 48px);
+}
+
+.main-content h2{
+    margin: 0 0 24px 0;
+    color: #333;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.task-list{
+    overflow-y: auto;
+    padding-right: 8px;
+    flex: 1;
+}
+
+.task-list::-webkit-scrollbar-track{
+    background-color: #f1f1f1;
+    border-radius: 4px;
+}
+
+.task-list::-webkit-scrollbar-thumb{
+    background-color: #888;
+    border-radius: 4px;
+}
+
+.task-list::-webkit-scrollbar-thumb:hover{
+    background-color: #555;
+}
+
+.no-tasks{
+    text-align: center;
+    color: #999;
+    padding: 48px;
+    font-size: 16px;
+}
+
+.loading, .error{
+    text-align: center;
+    padding: 48px;
+    font-size: 18px;
+}
+
+.error{
+    color: #c62828;
+}
+
+@media(max-width: 768px){
+    .dashboard-container{
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: auto;
+    }
+
+    .slidebar{
+        max-height: none;
+    }
+
+    .main-content{
+        max-height: none;
+        height: auto;
+    }
+
+    .task-list{
+        max-height: 500px;
+    }
+
+    .notification{
+        left: 24px;
+        right: 24px;
+        text-align: center;
+    }
+}
