@@ -1,0 +1,14 @@
+#Check running containers
+docker ps
+
+#Check running & shut down containers
+docker ps -a
+
+#Clean old containers
+docker-compose down -v
+
+#Build & run
+docker-compose up --build
+
+#View logs
+docker-compose logs -f
